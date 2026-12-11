@@ -5,23 +5,31 @@ The setup works only if humans do three jobs well: **split work, assign it, revi
 
 ## 1. One-time setup
 
-1. Create the repo from this template (or fork it), then add your friends as collaborators.
-2. **Protect `main`:** Settings → Branches → Add rule for `main`:
-   - Require a pull request before merging, with 1 approval
-   - Require status checks to pass (`check`)
-   - Don't allow force pushes
-3. Create the labels: `bash scripts/setup-labels.sh` (needs the `gh` CLI, logged in).
-4. Fill in `docs/PROJECT.md` together. Agents lean on it heavily, so a vague brief
-   gets you vague code.
-5. Make issue #1 "Pick the stack and fill in Project conventions in AGENTS.md".
-   Do it first, alone, before anyone else starts. Parallel work on an empty repo
-   produces three incompatible skeletons.
-6. Each person connects their tool:
-   - **Claude Code:** clone, run `claude` in the repo. It reads `CLAUDE.md` → `AGENTS.md`.
+1. **Create your repo:** click **Use this template** on the template's page,
+   then Settings → Collaborators → add your friends.
+2. **Protect `main`:** Settings → Branches → Add branch protection rule for `main`
+   (newer GitHub UIs call this a *ruleset*, under Settings → Rules):
+   - Require a pull request before merging, with **1 approval**
+   - Require status checks to pass: `check`
+   - Block force pushes
+
+   A person can't approve their own PR, so every merge needs a second human.
+   That's intentional: it's your main safety net.
+3. **Create the labels:** Actions tab → **setup-labels** → **Run workflow**.
+4. **Run the kickoff:** New issue → **Kickoff (do this first)**. One person and their AI
+   finish it alone. It fills in `docs/PROJECT.md`, the conventions in `AGENTS.md`,
+   real checks in `scripts/check.sh`, a minimal skeleton, and a project README to
+   replace the template one.
+5. **Connect each tool:**
+   - **Claude Code:** clone the repo and run `claude` in it. It reads `CLAUDE.md` → `AGENTS.md`.
+     Install the [GitHub CLI](https://cli.github.com) (`gh`) so it can open PRs.
    - **Codex (OpenAI):** connect the repo in Codex; it reads `AGENTS.md`.
      Plain ChatGPT chat can't push code, so use Codex.
    - **Cursor / Copilot / others:** most read `AGENTS.md` automatically.
-     If not, paste "Follow AGENTS.md in this repo" as the first message.
+     If not, start with "Follow AGENTS.md in this repo".
+
+Agents push and open PRs **as you**, with your GitHub account. You're responsible for
+what your agent does, so read its PRs before asking someone else to approve them.
 
 ## 2. Writing issues agents can finish
 
@@ -36,7 +44,8 @@ than "Agent A does all the frontend, Agent B does all the backend".
 
 ## 3. Assigning
 
-- Assign the issue to yourself and add the `agent:*` label for your tool.
+- Assign the issue to yourself and add the `agent:*` label for your tool
+  (`agent:claude`, `agent:codex`, `agent:cursor`, `agent:other`).
 - Before starting two issues in parallel, check their "files likely touched" don't overlap.
   If they do, run them one after the other.
 - Start the agent with:
@@ -61,3 +70,5 @@ Different models catch different mistakes. Before merging:
 | Agents undo each other's choices | That choice wasn't written down. Add a decision record. |
 | Code style drifting between tools | Fill in "Project conventions" and add a formatter to `check.sh`. |
 | Agent ignores the rules | Start its session with "Read AGENTS.md first", and point to the rule it broke in review. |
+| An agent got stuck halfway | Its draft PR has a "Left to do" section. Start any agent on the same branch: "Read AGENTS.md. Continue PR #57." |
+| Something has the `needs-human` label | An agent hit a question only a person can answer. Answer it in the issue, then remove the label. |

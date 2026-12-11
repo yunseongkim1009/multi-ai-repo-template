@@ -1,6 +1,5 @@
 name: Task
 description: A unit of work for one agent, finishable in one session
-labels: ["status:ready"]
 body:
   - type: textarea
     id: outcome

@@ -1,0 +1,33 @@
+name: Kickoff (do this first)
+description: Pick the stack and set the conventions before anyone works in parallel
+title: "Kickoff: pick the stack and fill in project conventions"
+labels: ["kickoff"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do this issue **alone, before anyone else starts**. Parallel work on an empty repo
+        produces incompatible skeletons.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What we're building
+      description: One paragraph. This goes into docs/PROJECT.md.
+    validations:
+      required: true
+  - type: textarea
+    id: stack
+    attributes:
+      label: Preferred stack (optional)
+      description: Language, framework, database, hosting. Leave blank to let the agent propose one.
+  - type: checkboxes
+    id: done
+    attributes:
+      label: Done when
+      options:
+        - label: "`docs/PROJECT.md` is filled in (what, goals, non-goals, code map, team)"
+        - label: "Project conventions in `AGENTS.md` are filled in (install, run, style)"
+        - label: "`scripts/check.sh` runs real tests and lint, and passes in CI"
+        - label: "A minimal app skeleton exists and runs"
+        - label: "A decision record explains the stack choice (`docs/decisions/0002-...`)"
+        - label: "`README.md` describes the project instead of the template"

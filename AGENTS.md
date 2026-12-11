@@ -20,23 +20,32 @@ follow the human, but say which rule you're breaking and why in your PR.
   3. `docs/decisions/`: settled choices. Read the titles; open the ones relevant to your task.
   4. Only the source files your task touches. Don't read the whole repo.
 - If the issue's acceptance criteria are unclear or contradict a decision,
-  **stop and ask**. Post the question as a comment on the issue and tell your human.
+  **stop and ask**. Post the question as a comment on the issue, add the
+  `needs-human` label if you can, and tell your human.
   A wrong guess wastes more time than a question.
 
 ## 2. Claim it so nobody duplicates it
 
 Before writing code:
 
-1. `git checkout main && git pull`
-2. Create your branch: `<issue-number>-<agent>-<short-slug>`
+1. Check the issue's linked pull requests. If a PR for it already exists,
+   **stop**: someone else has it. Tell your human.
+2. Create your branch from the latest `main`. Name it `<issue-number>-<agent>-<short-slug>`,
    e.g. `42-claude-login-form`, `57-codex-fix-date-parse`.
-3. Push the branch and open a **draft pull request** titled `#<issue>: <summary>`
-   with `Closes #<issue>` in the body.
+   ```bash
+   git checkout main && git pull
+   git checkout -b 42-claude-login-form
+   ```
+3. Make an empty claim commit, push, and open a **draft pull request**
+   titled `#<issue>: <summary>` with `Closes #<issue>` in the body.
+   (GitHub won't open a PR for a branch with no commits, hence the empty commit.)
+   ```bash
+   git commit --allow-empty -m "Claim #42"
+   git push -u origin 42-claude-login-form
+   gh pr create --draft --title "#42: Login form" --body "Closes #42"
+   ```
 
-The draft PR is the claim. If a draft PR for the issue already exists,
-**stop**: someone else has it. Tell your human.
-
-(If you have no GitHub access, your human does steps 2–3 for you.)
+The draft PR is the claim. If you have no GitHub access, your human does steps 2–3 for you.
 
 ## 3. Stay inside your lane
 
@@ -80,6 +89,7 @@ Another agent with zero context may pick up where you stopped. Write for them.
   what changed, what's left, what to watch out for, how you tested.
 - **Stopping before you're done?** Leave the PR as draft, fill in "Left to do",
   push everything, and comment on the issue that it's unfinished.
+  The next agent continues on **your branch and PR** instead of starting a new one.
 - **Made a choice others must follow** (a library, a data format, a folder layout,
   a naming rule)? Add a decision record: copy `docs/decisions/0000-template.md` to the
   next number, e.g. `0007-use-zod-for-validation.md`. One decision per file, so

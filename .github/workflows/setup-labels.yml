@@ -1,0 +1,22 @@
+name: setup-labels
+# Run once after creating your repo: Actions tab → setup-labels → Run workflow.
+on:
+  workflow_dispatch:
+permissions:
+  issues: write
+jobs:
+  labels:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create labels
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          label() { gh label create "$1" --color "$2" --description "$3" --force; }
+          label "agent:claude" "d97757" "Worked on by Claude"
+          label "agent:codex"  "10a37f" "Worked on by Codex / GPT"
+          label "agent:cursor" "5b9cff" "Worked on by Cursor"
+          label "agent:other"  "c5def5" "Worked on by another AI tool"
+          label "needs-human"  "5319e7" "An agent stopped and needs a human decision"
+          label "kickoff"      "fbca04" "Project setup, done before parallel work starts"
