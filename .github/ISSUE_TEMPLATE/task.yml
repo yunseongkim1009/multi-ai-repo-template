@@ -1,0 +1,31 @@
+name: Task
+description: A unit of work for one agent, finishable in one session
+labels: ["status:ready"]
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome
+      description: What should exist or work when this is done? One outcome only.
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance criteria
+      description: Checkable statements. Ideally each one can become a test.
+      placeholder: |
+        - [ ] POST /login returns 401 for a wrong password
+        - [ ] ...
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Files likely touched
+      description: Lets humans avoid running two agents on the same files at once.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context and constraints
+      description: Links, related decisions (docs/decisions/NNNN), things NOT to do.
