@@ -78,11 +78,11 @@ mistakes, so **cross-review catches more**.
 
 **1. Make your copy.** Click **[Use this template](https://github.com/new?template_name=multi-ai-repo-template&template_owner=yunseongkim1009)**, then add your friends as collaborators.
 
-**2. Set it up (about 10 minutes).** Protect `main`, create the labels, fill in the project brief.
+**2. Set it up (about 10 minutes).** Protect `main` and create the labels with one click.
 Step by step in [`docs/HUMANS.md`](docs/HUMANS.md).
 
-**3. Pick the stack first, alone.** Make issue #1 "Pick the stack and fill in Project conventions",
-and finish it before anyone else starts.
+**3. Run the kickoff, alone.** Open a **Kickoff** issue (there's a template for it). One person's AI
+picks the stack, sets the conventions and builds a skeleton before anyone works in parallel.
 
 **4. Start every AI session the same way:**
 
@@ -111,13 +111,16 @@ Read AGENTS.md. Work on issue #12.
 │   ├── HUMANS.md                 # Playbook for the people: setup, issues, review
 │   └── decisions/                # One settled decision per file
 ├── .github/
-│   ├── ISSUE_TEMPLATE/task.yml   # Issues with checkable acceptance criteria
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── kickoff.yml           # First issue: stack, conventions, skeleton
+│   │   └── task.yml              # Everyday issues with checkable acceptance criteria
+│   ├── workflows/
+│   │   ├── check.yml             # Runs scripts/check.sh on every PR
+│   │   └── setup-labels.yml      # One-click label setup
 │   ├── pull_request_template.md  # Doubles as the handoff note
-│   ├── workflows/check.yml       # CI runs scripts/check.sh on every PR
 │   └── CODEOWNERS                # Who must approve shared files
 └── scripts/
-    ├── check.sh                  # One command for tests + lint
-    └── setup-labels.sh           # Creates status:* and agent:* labels
+    └── check.sh                  # One command for tests + lint
 ```
 
 ## The rules, in short
